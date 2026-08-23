@@ -1,8 +1,8 @@
 # Part 5 — What Happens When a RAG Pipeline Meets Real Documents
 
-Companion code for Part 5 of the [RAG in Practice](https://dev.to/gursharansingh/series/37906) series.
+Companion code for Part 5 of the [RAG in Practice](https://aiinpracticehub.com/series/rag/) series.
 
-**Article:** [RAG in Practice — Part 5: Build a RAG System in Practice](https://dev.to/gursharansingh/rag-in-practice-part-5-build-a-rag-system-in-practice-4knd)
+**Article:** [RAG in Practice — Part 5: Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/)
 
 ---
 

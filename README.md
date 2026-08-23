@@ -1,6 +1,6 @@
 # RAG in Practice — Companion Code & Data
 
-*Companion code for the [RAG in Practice](https://dev.to/gursharansingh/series/37906) article series, part of [AI in Practice](https://dev.to/gursharansingh/ai-in-practice-795) — a portfolio on production-ready AI engineering.*
+Companion code and data for the [RAG in Practice](https://aiinpracticehub.com/series/rag/) series on [AI in Practice Hub](https://aiinpracticehub.com/).
 
 This repo contains article-specific code examples (such as `part5/`), along with the fictional TechNova corpus used across the series.
 
@@ -16,8 +16,8 @@ This repo contains article-specific code examples (such as `part5/`), along with
 
 ## Articles and code
 
-- **[Part 4: Chunking, Retrieval, and the Decisions That Break RAG](https://dev.to/gursharansingh/rag-in-practice-part-4-chunking-retrieval-and-the-decisions-that-break-rag-39ig)** — no code; references the files conceptually
-- **[Part 5: Build a RAG System in Practice](https://dev.to/gursharansingh/rag-in-practice-part-5-build-a-rag-system-in-practice-4knd)** — loads and processes these files in code → [`part5/`](part5/)
+- **[Part 4: Chunking, Retrieval, and the Decisions That Break RAG](https://aiinpracticehub.com/articles/chunking-retrieval-and-the-decisions-that-break-rag/)** — no code; references the files conceptually
+- **[Part 5: Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/)** — loads and processes these files in code → [`part5/`](part5/)
 
 ## Note
 
