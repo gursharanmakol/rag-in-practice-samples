@@ -1,6 +1,6 @@
 """The four question ids and texts.
 
-This module reads id and text from evidence_rules.json and exposes nothing else.
+This module reads the id and text fields in evidence_rules.json and exposes nothing else.
 """
 import json
 from pathlib import Path

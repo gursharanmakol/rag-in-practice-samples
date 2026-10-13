@@ -1,0 +1,1089 @@
+{
+ "expected_version": 1,
+ "evidence_rules_version": 1,
+ "note": "Model-free expectations computed with chunkers_reference_v2.py and html_table_to_text_reference_v1.py on the aligned data. Chunk counts, spans_sha256 and every evidence field must match exactly. If anything differs, report the difference and do not change code, data or settings to make it match. Retrieval ranks and scores are not predicted here.",
+ "spans_sha256_definition": "sha256 of json.dumps(spans, separators=(',', ':')) encoded as UTF-8, where spans is a list of [file, start, end] for every chunk, files in alphabetical order and chunks in order within each file. Parsed builds use offsets into the parsed product-specs text.",
+ "parsed_specs_text": {
+  "length": 2440,
+  "sha256": "b376983724aad39839843b9823dadb03647b4f288c854ceab3ca5108cd459b90"
+ },
+ "data_sha256_definition": "sha256 of the UTF-8 encoding of the file text as read by Python open(path, encoding='utf-8') with default universal newlines, so a Windows CRLF checkout gives the same value as LF. The parsed specs hash uses the same rule on the parser output.",
+ "data_sha256": {
+  "firmware-changelog.md": "679df947a5b2dc55189b52019dc6b87e3ba664bd61da04b9aa2598700ca28384",
+  "product-specs.html": "4f2e7b1c563dde4b21f07697d782f5009fa0d8ed2294f8eb825384ae235b12b5",
+  "return-policy.md": "48afb279f77a05065f6f7ec3aaea7fae58cf90ae9f5d4c96c68a231360ce7eb4",
+  "troubleshooting-guide.md": "5f743825e30556378fd94aae8749e243f67d06388ab7b59d911260da6e95fc81",
+  "warranty-terms.md": "104614376a440e2e8fc9b9e8ffbf112c22246947b615a09f14030de7bb8a800a"
+ },
+ "reference_spans": {
+  "recursive-500-0-raw troubleshooting-guide#2": {
+   "start": 250,
+   "end": 689
+  }
+ },
+ "builds": [
+  {
+   "build_id": "fixed-250-0-raw",
+   "chunker": "fixed",
+   "size": 250,
+   "overlap": 0,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 9,
+    "product-specs.html": 15,
+    "return-policy.md": 6,
+    "troubleshooting-guide.md": 27,
+    "warranty-terms.md": 10,
+    "total": 67
+   },
+   "spans_sha256": "0642b70d2f3c9491f3bde62d75c16bef6489510d67521bedc9ac47470673f4f3",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2",
+      "troubleshooting-guide#3"
+     ],
+     "cut_strings": [
+      "3. Open Bluetooth settings on your device and select WH-1000."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [
+      "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#3",
+      "product-specs#6"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#15"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-250-100-raw",
+   "chunker": "fixed",
+   "size": 250,
+   "overlap": 100,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 14,
+    "product-specs.html": 23,
+    "return-policy.md": 9,
+    "troubleshooting-guide.md": 44,
+    "warranty-terms.md": 16,
+    "total": 106
+   },
+   "spans_sha256": "7a6e357779e06aa7a48f9dc803ecf601f66e6fdb54d1f0d9c33e478d267a4367",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2",
+      "troubleshooting-guide#3",
+      "troubleshooting-guide#4",
+      "troubleshooting-guide#5"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1",
+      "firmware-changelog#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#4",
+      "product-specs#8",
+      "product-specs#9",
+      "product-specs#10"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#24"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-500-0-raw",
+   "chunker": "fixed",
+   "size": 500,
+   "overlap": 0,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 5,
+    "product-specs.html": 8,
+    "return-policy.md": 3,
+    "troubleshooting-guide.md": 14,
+    "warranty-terms.md": 5,
+    "total": 35
+   },
+   "spans_sha256": "88817038a35936dfc1249bd6460da0b1d2de3b38945930e369f7cc17120d124b",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1",
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [
+      "3. Open Bluetooth settings on your device and select WH-1000."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [
+      "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#2",
+      "product-specs#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#8"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-500-100-raw",
+   "chunker": "fixed",
+   "size": 500,
+   "overlap": 100,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 5,
+    "product-specs.html": 9,
+    "return-policy.md": 4,
+    "troubleshooting-guide.md": 17,
+    "warranty-terms.md": 6,
+    "total": 41
+   },
+   "spans_sha256": "132b216f2a97c37f350c47302c10b5a3beb23f747863d4d4c0ec5292fdd304c6",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1",
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [
+      "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#2",
+      "product-specs#3",
+      "product-specs#4"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#9"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-1000-0-raw",
+   "chunker": "fixed",
+   "size": 1000,
+   "overlap": 0,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 3,
+    "product-specs.html": 4,
+    "return-policy.md": 2,
+    "troubleshooting-guide.md": 7,
+    "warranty-terms.md": 3,
+    "total": 19
+   },
+   "spans_sha256": "0aeb72b8a91ac1383a2e2dcf83c517cc62f478337673665b63318461694f4fd7",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#1"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#1"
+     ]
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#1",
+      "product-specs#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#4"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-1000-100-raw",
+   "chunker": "fixed",
+   "size": 1000,
+   "overlap": 100,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 3,
+    "product-specs.html": 4,
+    "return-policy.md": 2,
+    "troubleshooting-guide.md": 8,
+    "warranty-terms.md": 3,
+    "total": 20
+   },
+   "spans_sha256": "f6b4a6d77f221497fbf31cc7bc36a68f89c1614fad33b6d33615cd16a1d9191e",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#1"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#1"
+     ]
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#1",
+      "product-specs#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#4"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "recursive-250-0-raw",
+   "chunker": "recursive",
+   "size": 250,
+   "overlap": 0,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 12,
+    "product-specs.html": 15,
+    "return-policy.md": 9,
+    "troubleshooting-guide.md": 34,
+    "warranty-terms.md": 19,
+    "total": 89
+   },
+   "spans_sha256": "2176c0dc14656677180a475340fd9987d7dad0bfe8c0f3176fb0520454172e26",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2",
+      "troubleshooting-guide#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#2",
+      "firmware-changelog#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#3",
+      "product-specs#6"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#20"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "recursive-500-0-raw",
+   "chunker": "recursive",
+   "size": 500,
+   "overlap": 0,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 6,
+    "product-specs.html": 8,
+    "return-policy.md": 5,
+    "troubleshooting-guide.md": 19,
+    "warranty-terms.md": 7,
+    "total": 45
+   },
+   "spans_sha256": "3edcaa1236c673c6446c748900bed411a853ac8436329ec8597b1f986a080de7",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#2"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#2"
+     ]
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#2",
+      "product-specs#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#10"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "recursive-1000-0-raw",
+   "chunker": "recursive",
+   "size": 1000,
+   "overlap": 0,
+   "html": "raw",
+   "chunk_counts": {
+    "firmware-changelog.md": 5,
+    "product-specs.html": 4,
+    "return-policy.md": 5,
+    "troubleshooting-guide.md": 11,
+    "warranty-terms.md": 7,
+    "total": 32
+   },
+   "spans_sha256": "ffc54a538b2b5633db473ece21447bebdaf46173bb2d6a660c699d6b8ba697f6",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#2"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#2"
+     ]
+    },
+    "Q4": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "product-specs#1",
+      "product-specs#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#7"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-250-0-parsed",
+   "chunker": "fixed",
+   "size": 250,
+   "overlap": 0,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 9,
+    "product-specs.html": 10,
+    "return-policy.md": 6,
+    "troubleshooting-guide.md": 27,
+    "warranty-terms.md": 10,
+    "total": 62
+   },
+   "spans_sha256": "ae772060f55ad2af5d2171a49f924c44f93a1c4f53aeed2d0b79f38ec3cbf63e",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2",
+      "troubleshooting-guide#3"
+     ],
+     "cut_strings": [
+      "3. Open Bluetooth settings on your device and select WH-1000."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [
+      "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#4"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#4",
+      "troubleshooting-guide#15"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-250-100-parsed",
+   "chunker": "fixed",
+   "size": 250,
+   "overlap": 100,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 14,
+    "product-specs.html": 16,
+    "return-policy.md": 9,
+    "troubleshooting-guide.md": 44,
+    "warranty-terms.md": 16,
+    "total": 99
+   },
+   "spans_sha256": "4bea53f8f82190dcc0f26cc03dc2db544823d12eba7d48eb128ada889f1283aa",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2",
+      "troubleshooting-guide#3",
+      "troubleshooting-guide#4",
+      "troubleshooting-guide#5"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1",
+      "firmware-changelog#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#6"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#6",
+      "troubleshooting-guide#24"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-500-0-parsed",
+   "chunker": "fixed",
+   "size": 500,
+   "overlap": 0,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 5,
+    "product-specs.html": 5,
+    "return-policy.md": 3,
+    "troubleshooting-guide.md": 14,
+    "warranty-terms.md": 5,
+    "total": 32
+   },
+   "spans_sha256": "64fd7d49f7ebeadbc840b15ed80541a8d36a5d3bf4ab4a09359aaba35747af74",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1",
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [
+      "3. Open Bluetooth settings on your device and select WH-1000."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [
+      "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#2",
+      "troubleshooting-guide#8"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-500-100-parsed",
+   "chunker": "fixed",
+   "size": 500,
+   "overlap": 100,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 5,
+    "product-specs.html": 6,
+    "return-policy.md": 4,
+    "troubleshooting-guide.md": 17,
+    "warranty-terms.md": 6,
+    "total": 38
+   },
+   "spans_sha256": "e51f9ca28a3e68665b4980d2d288edd4786f011a2fe2366a88eacc3efb5b7437",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1",
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [
+      "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+     ],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#3",
+      "troubleshooting-guide#9"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-1000-0-parsed",
+   "chunker": "fixed",
+   "size": 1000,
+   "overlap": 0,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 3,
+    "product-specs.html": 3,
+    "return-policy.md": 2,
+    "troubleshooting-guide.md": 7,
+    "warranty-terms.md": 3,
+    "total": 18
+   },
+   "spans_sha256": "c680a282844983bf0775e283c9111fa674e12521bee8a6d7956aa8675daa04c2",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#1"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#1"
+     ]
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#1",
+      "troubleshooting-guide#4"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "fixed-1000-100-parsed",
+   "chunker": "fixed",
+   "size": 1000,
+   "overlap": 100,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 3,
+    "product-specs.html": 3,
+    "return-policy.md": 2,
+    "troubleshooting-guide.md": 8,
+    "warranty-terms.md": 3,
+    "total": 19
+   },
+   "spans_sha256": "b89b6e013467c536272994c57b003cb4b1cd28f3ea73c55c0556c8bf73b20a35",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#1"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#1"
+     ]
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#1",
+      "troubleshooting-guide#4"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "recursive-250-0-parsed",
+   "chunker": "recursive",
+   "size": 250,
+   "overlap": 0,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 12,
+    "product-specs.html": 13,
+    "return-policy.md": 9,
+    "troubleshooting-guide.md": 34,
+    "warranty-terms.md": 19,
+    "total": 87
+   },
+   "spans_sha256": "ec050eb49a4cd53bf1d2394047022d7e3eafe0956155657d2b92e33d1987d4ed",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2",
+      "troubleshooting-guide#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q3": {
+     "home_status": "split",
+     "home_chunk_ids": [
+      "firmware-changelog#2",
+      "firmware-changelog#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": []
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#5"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#5",
+      "troubleshooting-guide#20"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "recursive-500-0-parsed",
+   "chunker": "recursive",
+   "size": 500,
+   "overlap": 0,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 6,
+    "product-specs.html": 6,
+    "return-policy.md": 5,
+    "troubleshooting-guide.md": 19,
+    "warranty-terms.md": 7,
+    "total": 43
+   },
+   "spans_sha256": "24b7054d0916c3515c1358127e28e63c9da5ff3be0758a073b4a3dc2afcc5fdb",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#2"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#2"
+     ]
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#3"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#3",
+      "troubleshooting-guide#10"
+     ]
+    }
+   }
+  },
+  {
+   "build_id": "recursive-1000-0-parsed",
+   "chunker": "recursive",
+   "size": 1000,
+   "overlap": 0,
+   "html": "parsed",
+   "chunk_counts": {
+    "firmware-changelog.md": 5,
+    "product-specs.html": 4,
+    "return-policy.md": 5,
+    "troubleshooting-guide.md": 11,
+    "warranty-terms.md": 7,
+    "total": 32
+   },
+   "spans_sha256": "e92df1a3b87e769fc105272ba19eb1ddbfed0d0998524913d8aa578179e5b67f",
+   "evidence": {
+    "Q1": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "return-policy#1"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "return-policy#1"
+     ]
+    },
+    "Q2": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "troubleshooting-guide#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "troubleshooting-guide#2"
+     ]
+    },
+    "Q3": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "firmware-changelog#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "firmware-changelog#2"
+     ]
+    },
+    "Q4": {
+     "home_status": "complete",
+     "home_chunk_ids": [
+      "product-specs#2"
+     ],
+     "cut_strings": [],
+     "all_chunk_ids": [
+      "product-specs#2",
+      "troubleshooting-guide#7"
+     ]
+    }
+   }
+  }
+ ]
+}

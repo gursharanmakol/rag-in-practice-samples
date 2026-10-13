@@ -1,0 +1,35 @@
+{
+  "evidence_rules_version": 1,
+  "purpose": "Test fixture for the evidence-independence check. Same question ids and texts as evidence_rules.json, with every accepted set removed. Retrieval results must not change.",
+  "matching": "Exact, case-sensitive substring match against the chunk text (source[start:end]). A chunk is 'all' if it contains every string of at least one accepted set, 'some' if it contains at least one string from any set, otherwise 'none'.",
+  "questions": [
+    {
+      "id": "Q1",
+      "shape": "Short policy document",
+      "text": "How long do I have to return my WH-1000?",
+      "home_file": "return-policy.md",
+      "accepted_sets": []
+    },
+    {
+      "id": "Q2",
+      "shape": "Procedure",
+      "text": "My WH-1000 doesn't show up in Bluetooth. What do I do?",
+      "home_file": "troubleshooting-guide.md",
+      "accepted_sets": []
+    },
+    {
+      "id": "Q3",
+      "shape": "Versioned changelog",
+      "text": "What changed in the latest firmware update?",
+      "home_file": "firmware-changelog.md",
+      "accepted_sets": []
+    },
+    {
+      "id": "Q4",
+      "shape": "Structured HTML table",
+      "text": "How long does the WH-500 battery last?",
+      "home_file": "product-specs.html",
+      "accepted_sets": []
+    }
+  ]
+}
