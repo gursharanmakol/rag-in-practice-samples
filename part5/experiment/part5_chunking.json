@@ -2,7 +2,7 @@
  "experiment_schema_version": 1,
  "meta": {
   "source_repo": "rag-in-practice-samples",
-  "source_commit": "99d6a176bf7bc799a3c55fffd3e18791d5bb6754",
+  "source_commit": "ccc289bdb6f8a59584a41a523706544fca8b5a65",
   "export_script": "part5/export_experiment.py",
   "evidence_rules_version": 1,
   "embedding_model": {
