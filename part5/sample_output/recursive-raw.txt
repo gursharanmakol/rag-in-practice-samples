@@ -1,0 +1,49 @@
+TechNova RAG baseline (Part 5)
+Chunker:    recursive (size 500 characters, no overlap)
+HTML:       raw
+Embeddings: Model2Vec minishlab/potion-base-8M (local)
+Retriever:  cosine similarity over all five files, top 3
+Generator:  disabled (set GENERATION_PROVIDER to turn it on)
+Evidence:   labels are for evaluation only and never affect retrieval
+
+Chunks per file
+  firmware-changelog.md         6
+  product-specs.html            8
+  return-policy.md              5
+  troubleshooting-guide.md     19
+  warranty-terms.md             7
+  total                        45
+
+Q1  How long do I have to return my WH-1000?
+  Evidence in return-policy.md: complete in return-policy#1
+  #  chunk                      score  evidence  preview
+  1  troubleshooting-guide#10   0.436  none      Normal battery life for the WH-1000 is up to 30 hours with noise cance...
+  2  return-policy#3            0.429  none      ## How to Start a Return /  / Open Orders, choose the item, and select Ret...
+  3  troubleshooting-guide#2    0.423  none      ## Pairing the WH-1000 with a phone or laptop /  / 1. Charge the headphone...
+  Answer: (generation disabled)
+
+Q2  My WH-1000 doesn't show up in Bluetooth. What do I do?
+  Evidence in troubleshooting-guide.md: complete in troubleshooting-guide#2
+  #  chunk                      score  evidence  preview
+  1  troubleshooting-guide#2    0.620  all       ## Pairing the WH-1000 with a phone or laptop /  / 1. Charge the headphone...
+  2  troubleshooting-guide#4    0.521  none      For persistent connection issues, perform a factory reset (see the Fac...
+  3  troubleshooting-guide#10   0.455  none      Normal battery life for the WH-1000 is up to 30 hours with noise cance...
+  Answer: (generation disabled)
+
+Q3  What changed in the latest firmware update?
+  Evidence in firmware-changelog.md: complete in firmware-changelog#2
+  #  chunk                      score  evidence  preview
+  1  troubleshooting-guide#18   0.683  none      ## Firmware Update Problems /  / If a firmware update fails or the headpho...
+  2  troubleshooting-guide#19   0.683  none      3. If an update fails partway through, connect the headphones to power...
+  3  firmware-changelog#2       0.479  all       ## Version 3.2 (January 2026) /  / Bug fixes and app improvements. /  / - Fixe...
+  Answer: (generation disabled)
+
+Q4  How long does the WH-500 battery last?
+  Evidence in product-specs.html: split, parts in product-specs#2, product-specs#3
+  Full answer also in: troubleshooting-guide#10
+  #  chunk                      score  evidence  preview
+  1  troubleshooting-guide#10   0.646  all       Normal battery life for the WH-1000 is up to 30 hours with noise cance...
+  2  troubleshooting-guide#2    0.431  none      ## Pairing the WH-1000 with a phone or laptop /  / 1. Charge the headphone...
+  3  troubleshooting-guide#9    0.422  none      3. If the light does not turn on when plugged in, hold the power butto...
+  Answer: (generation disabled)
+

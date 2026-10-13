@@ -1,0 +1,50 @@
+TechNova RAG baseline (Part 5)
+Chunker:    fixed (size 500 characters, overlap 100 characters)
+HTML:       raw
+Embeddings: Model2Vec minishlab/potion-base-8M (local)
+Retriever:  cosine similarity over all five files, top 3
+Generator:  disabled (set GENERATION_PROVIDER to turn it on)
+Evidence:   labels are for evaluation only and never affect retrieval
+
+Chunks per file
+  firmware-changelog.md         5
+  product-specs.html            9
+  return-policy.md              4
+  troubleshooting-guide.md     17
+  warranty-terms.md             6
+  total                        41
+
+Q1  How long do I have to return my WH-1000?
+  Evidence in return-policy.md: complete in return-policy#1
+  #  chunk                      score  evidence  preview
+  1  return-policy#2            0.457  none       within the same window if they are undamaged and complete. Opened ele...
+  2  troubleshooting-guide#9    0.386  none      nutes before attempting to turn them on if the battery was fully deple...
+  3  return-policy#4            0.367  none      d 15 days. After that, the sale is final. /  / TechNova does not offer exc...
+  Answer: (generation disabled)
+
+Q2  My WH-1000 doesn't show up in Bluetooth. What do I do?
+  Evidence in troubleshooting-guide.md: split, parts in troubleshooting-guide#1, troubleshooting-guide#2
+  #  chunk                      score  evidence  preview
+  1  troubleshooting-guide#2    0.591  some       5 seconds, until the light flashes blue. / 3. Open Bluetooth settings o...
+  2  troubleshooting-guide#4    0.520  none      e: The WH-1000 supports Bluetooth 5.3 and can stay paired with two dev...
+  3  troubleshooting-guide#1    0.515  some      # TechNova Troubleshooting Guide /  / This guide covers common issues with...
+  Answer: (generation disabled)
+
+Q3  What changed in the latest firmware update?
+  Evidence in firmware-changelog.md: split, parts in firmware-changelog#1
+  Cut by a boundary: "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+  #  chunk                      score  evidence  preview
+  1  troubleshooting-guide#17   0.765  none      detect the incomplete update and offer to retry. / 4. If the headphones ...
+  2  troubleshooting-guide#15   0.545  none      tons. The headphones are now reset to factory settings. / 5. Turn the he...
+  3  troubleshooting-guide#16   0.525  none      update: /  / 1. Make sure the headphones have at least 50 percent battery ...
+  Answer: (generation disabled)
+
+Q4  How long does the WH-500 battery last?
+  Evidence in product-specs.html: split, parts in product-specs#2, product-specs#3, product-specs#4
+  Full answer also in: troubleshooting-guide#9
+  #  chunk                      score  evidence  preview
+  1  troubleshooting-guide#9    0.652  all       nutes before attempting to turn them on if the battery was fully deple...
+  2  troubleshooting-guide#8    0.465  none      dequate power for charging. / 2. Connect to a power source that provides...
+  3  troubleshooting-guide#1    0.394  none      # TechNova Troubleshooting Guide /  / This guide covers common issues with...
+  Answer: (generation disabled)
+
