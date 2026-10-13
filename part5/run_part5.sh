@@ -33,7 +33,7 @@ if [ ! -d ".venv" ]; then
   "$VENV_PY" -m pip install --upgrade pip
   "$VENV_PY" -m pip install -r requirements.txt
 else
-  echo ".venv already exists — skipping install."
+  echo ".venv already exists - skipping install."
   if [ -x ".venv/bin/python" ]; then
     VENV_PY=".venv/bin/python"
   else
@@ -41,14 +41,5 @@ else
   fi
 fi
 
-if [ -z "${OPENAI_API_KEY:-}" ]; then
-  echo "Error: OPENAI_API_KEY is not set." >&2
-  echo "Set it before running, e.g.:" >&2
-  echo "  export OPENAI_API_KEY=your-key-here" >&2
-  echo "Or copy .env.example to .env, fill in the key, and source it:" >&2
-  echo "  cp .env.example .env && set -a && . ./.env && set +a" >&2
-  exit 1
-fi
-
-echo "Running Part 5 RAG pipeline..."
-"$VENV_PY" part5_rag.py
+echo "Running Part 5 RAG pipeline (no API key required)..."
+"$VENV_PY" part5_rag.py "$@"

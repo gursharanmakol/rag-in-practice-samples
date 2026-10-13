@@ -1,0 +1,55 @@
+{
+  "evidence_rules_version": 1,
+  "purpose": "Evaluation only. These strings label chunks as holding all, some or none of an answer. They must never influence chunking, embedding, retrieval or ranking.",
+  "matching": "Exact, case-sensitive substring match against the chunk text (source[start:end]). A chunk is 'all' if it contains every string of at least one accepted set, 'some' if it contains at least one string from any set, otherwise 'none'.",
+  "questions": [
+    {
+      "id": "Q1",
+      "shape": "Short policy document",
+      "text": "How long do I have to return my WH-1000?",
+      "home_file": "return-policy.md",
+      "accepted_sets": [
+        ["15-day return window", "date of delivery"]
+      ]
+    },
+    {
+      "id": "Q2",
+      "shape": "Procedure",
+      "text": "My WH-1000 doesn't show up in Bluetooth. What do I do?",
+      "home_file": "troubleshooting-guide.md",
+      "accepted_sets": [
+        [
+          "1. Charge the headphones for at least 10 minutes.",
+          "2. With the headphones off, hold the power button for 5 seconds, until the light flashes blue.",
+          "3. Open Bluetooth settings on your device and select WH-1000.",
+          "4. Not listed? Reset the headphones. Hold the power and noise-cancellation buttons together for 10 seconds, then repeat step 2.",
+          "5. When you hear \"Connected\", the light turns solid blue."
+        ]
+      ]
+    },
+    {
+      "id": "Q3",
+      "shape": "Versioned changelog",
+      "text": "What changed in the latest firmware update?",
+      "home_file": "firmware-changelog.md",
+      "accepted_sets": [
+        [
+          "Version 3.2 (January 2026)",
+          "Fixed noise cancellation briefly turning off when you switch between two connected devices.",
+          "Updated the USB-C charging controller to better support third-party cables that meet the USB-C specification but were previously rejected."
+        ]
+      ]
+    },
+    {
+      "id": "Q4",
+      "shape": "Structured HTML table",
+      "text": "How long does the WH-500 battery last?",
+      "home_file": "product-specs.html",
+      "accepted_sets": [
+        ["WH-500", "Battery Life", "8 hours"],
+        ["The WH-500 has a rated battery life of approximately 8 hours."]
+      ],
+      "note": "The second set exists because the troubleshooting guide also states the WH-500 battery life. If retrieval returns that chunk, it genuinely answers the question, and labeling it 'none' would be wrong."
+    }
+  ]
+}
