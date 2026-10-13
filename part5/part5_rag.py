@@ -40,7 +40,10 @@ def chunker_phrase(chunker, size, overlap):
 def generator_phrase():
     if not generation_enabled():
         return "disabled (set GENERATION_PROVIDER to turn it on)"
-    return f"{provider_name()}, model {model_name()}"
+    name = provider_name()
+    if name not in ("openai", "gemini", "xai", "ollama"):
+        return f"{name} (unknown provider)"
+    return f"{name}, model {model_name()}"
 
 
 def format_evidence_lines(evidence, home_file):

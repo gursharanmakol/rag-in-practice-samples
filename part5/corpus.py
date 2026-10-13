@@ -148,11 +148,22 @@ def data_sha256():
 
 
 def preview_text(text):
-    """First 70 characters. Newlines render as ' / '. Ellipsis only if longer."""
-    snippet = text[:70].replace("\n", " / ")
+    """First 70 characters. Each run of newlines renders as one ' / '."""
+    snippet = text[:70]
+    parts = []
+    index = 0
+    while index < len(snippet):
+        if snippet[index] == "\n":
+            parts.append(" / ")
+            while index < len(snippet) and snippet[index] == "\n":
+                index += 1
+        else:
+            parts.append(snippet[index])
+            index += 1
+    preview = "".join(parts)
     if len(text) > 70:
-        snippet += "..."
-    return snippet
+        preview += "..."
+    return preview
 
 
 def round_score(score):
