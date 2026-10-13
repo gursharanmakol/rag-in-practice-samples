@@ -1,1 +1,4 @@
 *.sh text eol=lf
+data/** text eol=lf
+part5/experiment/*.json text eol=lf
+part5/sample_output/*.txt text eol=lf

@@ -1,10 +1,10 @@
 # TechNova Warranty Terms
 
-TechNova products are covered by a limited warranty from the date of original purchase. This warranty applies to products purchased from TechNova directly or through authorized retailers.
+TechNova products are covered by a limited warranty from the date of delivery. Products bought from other retailers are covered too, as long as you can show the receipt.
 
 ## Coverage Period
 
-All TechNova audio products carry a 1-year limited warranty. The WH-1000 Premium Headphones and WH-500 Sport Headphones are covered for 12 months from the date of purchase. The TechNova SB-300 Soundbar is covered for 18 months. Replacement accessories (ear cushions, cables, carrying cases) are covered for 90 days.
+TechNova headphones carry a 1-year limited warranty. The WH-1000 Premium Headphones and WH-500 Sport Headphones are covered for 12 months from the date of delivery. The TechNova SB-300 Soundbar is covered for 18 months. Replacement accessories (ear cushions, cables, carrying cases) are covered for 90 days.
 
 ## What Is Covered
 
@@ -16,7 +16,7 @@ This warranty does not cover damage resulting from misuse, accidents, unauthoriz
 
 ## How to File a Warranty Claim
 
-Contact TechNova Support at support@technova.com with your proof of purchase, product serial number, and a description of the issue. Our support team will troubleshoot the issue remotely when possible. If the product requires repair or replacement, TechNova will provide shipping instructions and a prepaid return label.
+Open Orders, select the product, and choose Warranty claim. Describe the problem and when it started. You will need your order number or proof of purchase, and the product serial number. Our support team will troubleshoot the issue remotely when possible. If the product needs repair or replacement, TechNova will send a prepaid shipping label.
 
 ## Repair and Replacement
 

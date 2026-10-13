@@ -1,21 +1,23 @@
 # TechNova Return Policy
 
-TechNova offers a 15-day return window on all products purchased directly from TechNova or through authorized retailers. The return period begins on the date of delivery, not the date of purchase.
+TechNova offers a 15-day return window on new products bought from techNova.com or the TechNova app. The return period begins on the date of delivery shown in Orders, not the date of purchase.
 
 ## Eligibility
 
-To be eligible for a return, the product must be in its original packaging with all included accessories, cables, and documentation. Products must show no signs of physical damage beyond normal unboxing. Proof of purchase is required for all returns — this can be the original receipt, order confirmation email, or shipping confirmation.
+To be eligible for a return, the product must be in its original packaging with all included accessories, cables, and documentation. Opened products can be returned within the same window if they are undamaged and complete. Opened electronics have a 10 percent restocking fee, which is taken from your refund.
 
-## How to Initiate a Return
+## How to Start a Return
 
-Contact TechNova Support at support@technova.com or call 1-800-555-0199 to request a return authorization number. Include your order number and the reason for the return. TechNova will provide a prepaid shipping label for products purchased directly from our store. Returns through authorized retailers follow that retailer's return shipping process.
+Open Orders, choose the item, and select Return item. Pick a reason, then print the prepaid return label. Return shipping is free within the United States.
 
 ## Refund Processing
 
-Once we receive and inspect the returned product, refunds are processed within 5 business days. Refunds are issued to the original payment method. Shipping costs are non-refundable unless the return is due to a TechNova error or a defective product.
+Our warehouse inspects returns within 3 business days of arrival. Refunds go to the original payment method, and most banks show them within 5 to 10 business days.
 
 ## Exceptions
 
-The following items are not eligible for return: products with physical damage caused by misuse, products missing original packaging or accessories, and products purchased more than 15 days before the return request. Refurbished products purchased through the TechNova Outlet have a 7-day return window instead of the standard 15 days.
+The following items are not eligible for return: products with physical damage caused by misuse, and products missing original packaging or accessories. Refurbished and open-box products bought from the TechNova Outlet have a 7-day return window instead of the standard 15 days. After that, the sale is final.
+
+TechNova does not offer exchanges. To get a different product, return the item and place a new order.
 
 For warranty claims beyond the return window, see our Warranty Terms.
