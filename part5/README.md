@@ -4,14 +4,25 @@ Companion code for Part 5 of the [RAG in Practice](https://aiinpracticehub.com/s
 
 **Article:** [RAG in Practice, Part 5: Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/)
 
+Every command in this README runs from `part5/` with the venv active.
+
 ## Run it free first
 
-From `part5/`, with Python 3.10+:
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python part5_rag.py
+```
+
+macOS or Linux:
 
 ```bash
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt   # Windows
-# source .venv/bin/activate && pip install -r requirements.txt   # macOS or Linux
+source .venv/bin/activate
+pip install -r requirements.txt
 python part5_rag.py
 ```
 
@@ -57,19 +68,19 @@ Each question prints an evidence line and an evidence column (`all`, `some`, or 
 ## Tests
 
 ```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest part5/tests -v
+pip install -r requirements-dev.txt
+python -m pytest tests -v
 ```
 
-Run pytest from the repo root. The tests check offset integrity, the model-free expected chunking file, evidence independence, and the committed experiment export.
+The tests check offset integrity, the model-free expected chunking file, evidence independence, and the committed experiment export. The export test needs committed inputs. After you edit code or data, it fails until you re-run the export and commit.
 
 ## Experiment export
 
 ```bash
-python part5/export_experiment.py
+python export_experiment.py
 ```
 
-This writes `part5/experiment/part5_chunking.json` for a later Hub page. The page displays that file and does not recompute it. The export does not call a generator. Two runs at the same input commit are byte-identical. There is no timestamp in the file.
+This needs `requirements-dev.txt`. This writes `part5/experiment/part5_chunking.json` for a later Hub page. The page displays that file and does not recompute it. The export does not call a generator. Two runs at the same input commit are byte-identical. There is no timestamp in the file.
 
 ## Optional generation
 
@@ -115,8 +126,6 @@ part5/
   .env.example
 ```
 
-## Sentences kept from the previous README
+## Where this fits
 
-shared sample files (used by Parts 5–8)
-
-The patterns that address those failures (structure-aware chunking, hybrid retrieval, reranking by metadata) are covered in Parts 7 and 8.
+[Part 4](https://aiinpracticehub.com/articles/chunking-retrieval-and-the-decisions-that-break-rag/) explains the decisions behind these settings, and the tools this baseline leaves out, such as hybrid search and reranking. [Part 7](https://aiinpracticehub.com/articles/your-rag-system-is-wrong-heres-how-to-find-out-why/) shows how to measure whether a change helped.

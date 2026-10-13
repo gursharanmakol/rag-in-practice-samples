@@ -24,7 +24,7 @@ from corpus import (
 from evidence import evidence_report, label_text, load_rules
 from generation import GenerationError, generate_answer, generation_enabled, model_name, provider_name
 from questions import load_questions
-from retrieval import MODEL_ID, rank_chunks
+from retrieval import MODEL_ID, build_index, search
 
 
 def header_line(label, value):
@@ -67,6 +67,17 @@ def format_evidence_lines(evidence, home_file):
     return lines
 
 
+def settings_error(chunker, size, overlap):
+    if size < 1:
+        return "--size must be at least 1 character"
+    if chunker == "fixed":
+        if overlap < 0:
+            return "--overlap must be 0 or more"
+        if overlap >= size:
+            return "--overlap must be smaller than --size"
+    return None
+
+
 def format_answer(text):
     lines = text.splitlines() or [""]
     out = [f"  Answer: {lines[0]}"]
@@ -90,6 +101,8 @@ def print_question(qid, question, rows, evidence_lines):
 def run(chunker, size, overlap, html_mode, custom_question):
     texts = load_source_texts()
     records = chunk_records(texts, html_mode, chunker, size, overlap)
+    # Chunks are embedded once at index time, and each question is embedded at query time.
+    index = build_index(records, texts, chunk_text)
     counts = chunk_counts(records)
     rules = load_rules()
     report = evidence_report(records, texts, rules, chunk_text)
@@ -116,7 +129,7 @@ def run(chunker, size, overlap, html_mode, custom_question):
 
     rules_by_id = {item["id"]: item for item in rules["questions"]}
     for item in questions:
-        top = rank_chunks(item["text"], records, texts, chunk_text, top_k=3)
+        top = search(index, item["text"], top_k=3)
         rows = []
         context = []
         for hit in top:
@@ -168,6 +181,10 @@ def main(argv=None):
         overlap = resolve_overlap(args.chunker, args.overlap)
     except OverlapError as exc:
         print(str(exc), file=sys.stderr)
+        return 2
+    message = settings_error(args.chunker, args.size, overlap)
+    if message:
+        print(message, file=sys.stderr)
         return 2
     run(args.chunker, args.size, overlap, args.html, args.question)
     return 0

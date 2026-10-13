@@ -31,6 +31,17 @@ PAIRING_STEPS = [
 TROUBLESHOOTING = "troubleshooting-guide.md"
 
 
+def settings_error(chunker, size, overlap):
+    if size < 1:
+        return "--size must be at least 1 character"
+    if chunker == "fixed":
+        if overlap < 0:
+            return "--overlap must be 0 or more"
+        if overlap >= size:
+            return "--overlap must be smaller than --size"
+    return None
+
+
 def header_line(label, value):
     return f"{label + ':':<12}{value}"
 
@@ -138,6 +149,10 @@ def main(argv=None):
         overlap = resolve_overlap(args.chunker, args.overlap)
     except OverlapError as exc:
         print(str(exc), file=sys.stderr)
+        raise SystemExit(2)
+    message = settings_error(args.chunker, args.size, overlap)
+    if message:
+        print(message, file=sys.stderr)
         raise SystemExit(2)
     run(args.chunker, args.size, overlap, args.html, args.file)
 

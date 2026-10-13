@@ -46,23 +46,30 @@ def embed_texts(texts):
     return _as_float32(encoded)
 
 
-def rank_chunks(question, records, texts, text_of, top_k=3):
-    """Rank by full-precision dot product. Ties break by file, then chunk number."""
+def build_index(records, texts, text_of):
+    """Embed every chunk once. Rows are float32 and L2-normalized."""
     slices = [text_of(texts, record) for record in records]
     matrix = _l2_normalize(embed_texts(slices))
+    return {"records": records, "matrix": matrix}
+
+
+def search(index, question, top_k=3):
+    """Rank by full-precision dot product. Ties break by file, then chunk number."""
+    records = index["records"]
+    matrix = index["matrix"]
     query = _l2_normalize(embed_texts([question]))[0]
     scores = matrix @ query
     order = sorted(
         range(len(records)),
-        key=lambda index: (-float(scores[index]), records[index]["file"], records[index]["n"]),
+        key=lambda row: (-float(scores[row]), records[row]["file"], records[row]["n"]),
     )
     top = []
-    for rank, index in enumerate(order[:top_k], start=1):
+    for rank, row in enumerate(order[:top_k], start=1):
         top.append({
             "rank": rank,
-            "id": records[index]["id"],
-            "file": records[index]["file"],
-            "n": records[index]["n"],
-            "score": float(scores[index]),
+            "id": records[row]["id"],
+            "file": records[row]["file"],
+            "n": records[row]["n"],
+            "score": float(scores[row]),
         })
     return top

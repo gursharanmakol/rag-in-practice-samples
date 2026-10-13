@@ -31,7 +31,7 @@ from evidence import (
     label_text,
     load_rules,
 )
-from retrieval import LIBRARY, MODEL_ID, MODEL_REVISION, library_version, rank_chunks
+from retrieval import LIBRARY, MODEL_ID, MODEL_REVISION, build_index, library_version, search
 
 EXPORT_SCRIPT = "part5/export_experiment.py"
 INPUT_PATHS = [
@@ -167,10 +167,11 @@ def _build(spec, texts, rules, questions):
             "start": record["start"],
             "end": record["end"],
         })
+    index = build_index(records, texts, chunk_text)
     results = {}
     by_id = {question["id"]: question for question in questions}
     for question in rules["questions"]:
-        top = rank_chunks(question["text"], records, texts, chunk_text, top_k=3)
+        top = search(index, question["text"], top_k=3)
         rows = []
         for hit in top:
             record = next(
@@ -258,15 +259,34 @@ def build_document(rules, commit, compare_evidence):
             for spec in iter_builds()
         ],
     }
-    schema_path = part5_dir() / "experiment" / "schema.json"
-    if schema_path.exists():
-        import jsonschema
-        schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        try:
-            jsonschema.validate(document, schema)
-        except jsonschema.ValidationError as exc:
-            _fail(f"export does not match schema: {exc.message}")
+    _validate_document(document)
     return document
+
+
+def _jsonschema_module():
+    schema_path = part5_dir() / "experiment" / "schema.json"
+    if not schema_path.exists():
+        return None
+    try:
+        import jsonschema
+    except ImportError:
+        _fail(
+            "export_experiment.py needs jsonschema. "
+            "Run: pip install -r requirements-dev.txt"
+        )
+    return jsonschema
+
+
+def _validate_document(document):
+    jsonschema = _jsonschema_module()
+    if jsonschema is None:
+        return
+    schema_path = part5_dir() / "experiment" / "schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    try:
+        jsonschema.validate(document, schema)
+    except jsonschema.ValidationError as exc:
+        _fail(f"export does not match schema: {exc.message}")
 
 
 def write_document(document, out_path):
@@ -291,8 +311,9 @@ def main(argv=None):
     default_path = default_rules_path().resolve()
     compare_evidence = rules_path == default_path
     experiment_dir = (part5_dir() / "experiment").resolve()
-    out_path = args.out if args.out.is_absolute() else repo_root() / args.out
+    out_path = args.out if args.out.is_absolute() else Path.cwd() / args.out
     out_path = out_path.resolve()
+    _jsonschema_module()
     if not compare_evidence and (out_path == experiment_dir or experiment_dir in out_path.parents):
         _fail("Refusing to write inside part5/experiment/ with a rules file other than evidence_rules.json")
 

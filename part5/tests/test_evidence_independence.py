@@ -8,10 +8,10 @@ PART5 = Path(__file__).resolve().parents[1]
 ROOT = PART5.parent
 sys.path.insert(0, str(PART5))
 
+import evidence
 from corpus import chunk_records, chunk_text, iter_builds, load_source_texts
-from evidence import load_rules
 from questions import load_questions
-from retrieval import rank_chunks
+from retrieval import build_index, search
 
 EMPTY_RULES = Path(__file__).resolve().parent / "fixtures" / "evidence_rules_empty.json"
 CHECKED = ("chunkers.py", "corpus.py", "retrieval.py", "questions.py")
@@ -22,8 +22,7 @@ RETRIEVAL_BUILDS = (
 )
 
 
-def _snapshot(rules_path):
-    load_rules(rules_path)
+def _snapshot():
     texts = load_source_texts()
     questions = load_questions()
     specs = {spec["build_id"]: spec for spec in iter_builds()}
@@ -33,18 +32,21 @@ def _snapshot(rules_path):
         records = chunk_records(
             texts, spec["html"], spec["chunker"], spec["size"], spec["overlap"]
         )
+        index = build_index(records, texts, chunk_text)
         for question in questions:
-            top = rank_chunks(question["text"], records, texts, chunk_text)
+            top = search(index, question["text"])
             snapshot[(build_id, question["id"])] = [
                 (hit["id"], hit["score"]) for hit in top
             ]
     return snapshot
 
 
-def test_retrieval_ignores_evidence_rules():
-    real_rules = PART5 / "evidence_rules.json"
-    with_rules = _snapshot(real_rules)
-    without_rules = _snapshot(EMPTY_RULES)
+def test_retrieval_ignores_evidence_rules(monkeypatch):
+    with_rules = _snapshot()
+    monkeypatch.setattr(evidence, "_RULES_PATH", EMPTY_RULES)
+    loaded = evidence.load_rules()
+    assert all(question["accepted_sets"] == [] for question in loaded["questions"])
+    without_rules = _snapshot()
     assert with_rules == without_rules
 
 
