@@ -2,7 +2,9 @@
 
 Companion code for Part 5 of the [RAG in Practice](https://aiinpracticehub.com/series/rag/) series.
 
-**Article:** [RAG in Practice, Part 5: Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/)
+**Article:** [Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/)
+
+**Explorer:** [Chunking and Parsing Explorer](https://aiinpracticehub.com/experiments/chunking-and-parsing/) (frozen export; nothing is recomputed in the browser)
 
 Every command in this README runs from `part5/` with the venv active.
 
@@ -80,7 +82,7 @@ The tests check offset integrity, the model-free expected chunking file, evidenc
 python export_experiment.py
 ```
 
-This needs `requirements-dev.txt`. This writes `part5/experiment/part5_chunking.json` for a later Hub page. The page displays that file and does not recompute it. The export does not call a generator. Two runs at the same input commit are byte-identical. There is no timestamp in the file.
+This needs `requirements-dev.txt`. It writes `part5/experiment/part5_chunking.json` for the Hub [Chunking and Parsing Explorer](https://aiinpracticehub.com/experiments/chunking-and-parsing/). The explorer displays that file and does not recompute it. The export does not call a generator. Two runs at the same input commit are byte-identical. There is no timestamp in the file.
 
 ## Optional generation
 

@@ -1,24 +1,42 @@
-# RAG in Practice — Companion Code & Data
+# RAG in Practice: Companion Code and Data
 
-Companion code and data for the [RAG in Practice](https://aiinpracticehub.com/series/rag/) series on [AI in Practice Hub](https://aiinpracticehub.com/).
+Runnable examples and sample documents for the [RAG in Practice](https://aiinpracticehub.com/series/rag/) series on [AI in Practice Hub](https://aiinpracticehub.com/).
 
-This repo contains article-specific code examples (such as `part5/`), along with the fictional TechNova corpus used across the series.
+## Part 5 example
 
-## Files
+Start here: [`part5/`](part5/)
 
-| File | Purpose in the series |
-|---|---|
-| `data/return-policy.md` | Short document (~250 words) — tests whether chunking is even necessary |
-| `data/warranty-terms.md` | Clean structure with headers — recursive chunking handles it without surprises |
-| `data/troubleshooting-guide.md` | Numbered procedures under section headers — shows what breaks with fixed-size chunking |
-| `data/firmware-changelog.md` | Three version entries — creates a retrieval trap when versions are chunked together |
-| `data/product-specs.html` | HTML comparison table — demonstrates the parsing challenge before chunking |
+Companion code for [Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/).
 
-## Articles and code
+What the baseline uses:
 
-- **[Part 4: Chunking, Retrieval, and the Decisions That Break RAG](https://aiinpracticehub.com/articles/chunking-retrieval-and-the-decisions-that-break-rag/)** — no code; references the files conceptually
-- **[Part 5: Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/)** — loads and processes these files in code → [`part5/`](part5/)
+- [Model2Vec](https://github.com/MinishLab/model2vec) with `minishlab/potion-base-8M`
+- numpy cosine similarity over all chunks in memory
+- no vector database for this small corpus
+- retrieval with no API key
+- optional answer generation (OpenAI, Gemini, xAI, or Ollama)
+
+Interactive explorer (frozen export, browser only):
+
+https://aiinpracticehub.com/experiments/chunking-and-parsing/
+
+## Sample documents
+
+The fictional TechNova corpus lives in `data/`:
+
+| File | Role |
+| --- | --- |
+| `data/return-policy.md` | Short policy page |
+| `data/warranty-terms.md` | Structured terms with headings |
+| `data/troubleshooting-guide.md` | Numbered procedures |
+| `data/firmware-changelog.md` | Versioned changelog entries |
+| `data/product-specs.html` | HTML comparison tables |
+
+## Articles
+
+- [Part 4: Chunking, Retrieval, and the Decisions That Break RAG](https://aiinpracticehub.com/articles/chunking-retrieval-and-the-decisions-that-break-rag/) (references these files)
+- [Part 5: Build a RAG System in Practice](https://aiinpracticehub.com/articles/build-a-rag-system-in-practice/) (runs them in [`part5/`](part5/))
 
 ## Note
 
-These are fictional documents created for teaching purposes. TechNova is not a real company. Product names, specifications, and policies are entirely made up.
+These documents are fictional teaching material. TechNova is not a real company.
