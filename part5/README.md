@@ -6,9 +6,18 @@ Companion code for Part 5 of the [RAG in Practice](https://aiinpracticehub.com/s
 
 **Explorer:** [Chunking and Parsing Explorer](https://aiinpracticehub.com/experiments/chunking-and-parsing/) (frozen export; nothing is recomputed in the browser)
 
-Every command in this README runs from `part5/` with the venv active.
+Start by cloning the repository:
+
+```
+git clone https://github.com/gursharanmakol/rag-in-practice-samples.git
+cd rag-in-practice-samples/part5
+```
+
+Every command below runs from `part5/`, inside the virtual environment the first step creates.
 
 ## Run it free first
+
+Requires Python 3.12 or newer. Tested with Python 3.12.5, the version used for the recorded runs in `sample_output/`.
 
 Windows (PowerShell):
 
@@ -36,7 +45,7 @@ bash run_part5.sh
 
 No API key is required. The first run downloads the local embedding model `minishlab/potion-base-8M` (about 30 MB). Retrieval prints before any answer. If generation is off, or if it fails, the retrieval rows still print.
 
-Recorded runs, not guarantees, are in [`sample_output/`](sample_output/). Scores can differ slightly on other machines or package versions. Chunk counts and evidence labels should not.
+Recorded runs, not guarantees, are in [`sample_output/`](sample_output/). Scores can differ slightly on other machines or package versions. Chunk counts and evidence labels should not. The default command's run is `sample_output/recursive-raw.txt`.
 
 `inspect_chunks.py` shows where the chunks fall. It does not load the model.
 
