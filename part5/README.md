@@ -28,6 +28,15 @@ pip install -r requirements.txt
 python part5_rag.py
 ```
 
+If PowerShell blocks `Activate.ps1`, skip that line. Run these commands from `part5/` after creating `.venv`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe part5_rag.py
+```
+
+Readers who use this fallback should replace `python` with `.\.venv\Scripts\python.exe` in the later examples too.
+
 macOS or Linux:
 
 ```bash
