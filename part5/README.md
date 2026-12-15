@@ -39,8 +39,10 @@ Readers who use this fallback should replace `python` with `.\.venv\Scripts\pyth
 
 macOS or Linux:
 
+Check `python3 --version`. If it reports a version older than 3.12, use the command for your installed Python 3.12 or newer, such as `python3.12`, in the first line.
+
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python part5_rag.py
