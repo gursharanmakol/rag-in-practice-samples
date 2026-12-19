@@ -40,3 +40,9 @@ The fictional TechNova corpus lives in `data/`:
 ## Note
 
 These documents are fictional teaching material. TechNova is not a real company.
+
+## License
+
+The code and the documents in this repository are released under the [MIT License](LICENSE). The license covers every commit of this repository, including earlier commits that have no LICENSE file, such as `9414fbb73268202b47728687d9c79fa15093ed79`, the commit the Try It Yourself exercises download.
+
+The AI in Practice Hub name identifies the Hub. The license does not give permission to use it as your own brand. The Hub website and its articles are separate from this repository and are not covered by this license.
